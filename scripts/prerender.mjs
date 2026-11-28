@@ -50,6 +50,6 @@ for (const p of PAGES) {
 }
 
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  ['', ...PAGES.map(p => p.slug)].map(s => `  <url><loc>${SITE}/${s}</loc></url>`).join('\n') + '\n</urlset>\n')
+  ['']  .map(s => `  <url><loc>${SITE}/${s}</loc></url>`).join('\n') + '\n</urlset>\n')
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
 console.log(`Prerendered ${PAGES.length + 1} pages for ${SITE}`)
