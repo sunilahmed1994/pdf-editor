@@ -67,7 +67,7 @@ export async function runTool(id, files, o = {}) {
     if (!r.length) throw new Error('Enter valid page numbers')
     for (const i of r) {
       const p = src.getPage(i)
-      const b = p.getCropBox()
+      const b = p.getCropBox() || p.getMediaBox()
       const rot = ((p.getRotation().angle % 360) + 360) % 360
       // visual margins (top/right/bottom/left) -> unrotated page sides, because the page may be rotated
       const trim = rot === 90 ? { l: top, t: right, r: bottom, b: left }
