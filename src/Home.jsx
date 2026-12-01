@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CATS, CATC, TOOLS } from './catalog.js'
 import { PAGES, HOME, pageMeta } from './seo.js'
 import ToolDialog from './ToolDialog.jsx'
+import CropDialog from './CropDialog.jsx'
 
 const slugOf = id => PAGES.find(p => p.id === id)?.slug
 
@@ -56,7 +57,9 @@ export default function Home({ busy, path, navigate, onEdit, onFrom, onTo, onToo
           <h1>{meta.h1}</h1>
           <p className="lead">{meta.intro}</p>
           <div className="toolbox">
-            {tool.kind === 'tool'
+            {tool.id === 'crop'
+              ? <CropDialog key={tool.id} tool={tool} busy={busy} onRun={onTool} onClose={() => navigate('/')} />
+              : tool.kind === 'tool'
               ? <ToolDialog key={tool.id} inline tool={tool} busy={busy} onRun={onTool} onClose={() => navigate('/')} />
               : <button className="btn primary big" onClick={() => pickFile(tool)} disabled={busy}>{tool.multi ? 'Choose images' : tool.kind === 'to' ? 'Choose file' : 'Choose PDF file'}</button>}
           </div>
