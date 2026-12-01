@@ -58,6 +58,30 @@ export async function runTool(id, files, o = {}) {
     r.forEach(i => { const p = src.getPage(i); p.setRotation(degrees((p.getRotation().angle + Number(o.angle || 90)) % 360)) })
     return { blob: pdfBlob(await src.save()), name: `${base(f)}-rotated.pdf` }
   }
+  if (id === 'crop') {
+    const K = { mm: 72 / 25.4, cm: 72 / 2.54, in: 72, pt: 1 }[o.unit || 'mm'] || 1
+    const m = ['top', 'right', 'bottom', 'left'].map(k => Math.max(0, Number(o[k]) || 0) * K)
+    if (m.every(v => v === 0)) throw new Error('Enter at least one margin to trim')
+    const [top, right, bottom, left] = m
+    const r = o.ranges ? parseRanges(o.ranges, n) : src.getPageIndices()
+    if (!r.length) throw new Error('Enter valid page numbers')
+    for (const i of r) {
+      const p = src.getPage(i)
+      const b = p.getCropBox()
+      const rot = ((p.getRotation().angle % 360) + 360) % 360
+      // visual margins (top/right/bottom/left) -> unrotated page sides, because the page may be rotated
+      const trim = rot === 90 ? { l: top, t: right, r: bottom, b: left }
+        : rot === 180 ? { l: right, t: bottom, r: left, b: top }
+        : rot === 270 ? { l: bottom, t: left, r: top, b: right }
+        : { l: left, t: top, r: right, b: bottom }
+      const x = b.x + trim.l, y = b.y + trim.b
+      const w = b.width - trim.l - trim.r, h = b.height - trim.t - trim.b
+      if (w < 20 || h < 20) throw new Error(`Page ${i + 1}: the margins are too large, nothing would be left`)
+      p.setMediaBox(x, y, w, h)
+      p.setCropBox(x, y, w, h)
+    }
+    return { blob: pdfBlob(await src.save()), name: `${base(f)}-cropped.pdf` }
+  }
   const font = await src.embedFont(StandardFonts.Helvetica)
   if (id === 'numbers') {
     const start = Number(o.start) || 1

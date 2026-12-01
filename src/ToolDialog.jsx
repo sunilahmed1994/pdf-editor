@@ -16,6 +16,14 @@ const F = {
     { k: 'pos', label: 'Position', def: 'bc', opts: [['bc', 'Bottom center'], ['br', 'Bottom right'], ['bl', 'Bottom left'], ['tc', 'Top center']] },
     { k: 'start', label: 'Starting number', type: 'number', def: 1 }
   ],
+  crop: [
+    { k: 'unit', label: 'Unit', def: 'mm', opts: [['mm', 'Millimeters (mm)'], ['cm', 'Centimeters (cm)'], ['in', 'Inches'], ['pt', 'Points']] },
+    { k: 'top', label: 'Trim from top', type: 'number', def: 10 },
+    { k: 'bottom', label: 'Trim from bottom', type: 'number', def: 10 },
+    { k: 'left', label: 'Trim from left', type: 'number', def: 10 },
+    { k: 'right', label: 'Trim from right', type: 'number', def: 10 },
+    { k: 'ranges', label: 'Pages (leave empty for all)', ph: 'leave empty for all pages' }
+  ],
   watermark: [
     { k: 'text', label: 'Watermark text', ph: 'CONFIDENTIAL', def: 'CONFIDENTIAL' },
     { k: 'size', label: 'Size', type: 'number', def: 60 },
@@ -23,19 +31,18 @@ const F = {
   ]
 }
 
-export default function ToolDialog({ tool, busy, onRun, onClose, inline }) {
+export default function ToolDialog({ tool, busy, onRun, onClose }) {
   const fields = F[tool.id] || []
   const [files, setFiles] = useState([])
   const [o, setO] = useState(() => Object.fromEntries(fields.map(f => [f.k, f.def ?? ''])))
   const merge = tool.id === 'merge'
   const ok = merge ? files.length >= 2 : files.length >= 1
-  const go = async () => { await onRun(tool.id, files, o); if (!inline) onClose() }
-  const wrap = kids => inline
-    ? <div className="card inline">{kids}</div>
-    : <div className="modal" onClick={busy ? undefined : onClose}><div className="card" onClick={e => e.stopPropagation()}>{kids}</div></div>
-  return wrap(
-      <>
-        {!inline && <><h2>{tool.title}</h2><p className="muted">{tool.desc}</p></>}
+  const go = async () => { await onRun(tool.id, files, o); onClose() }
+  return (
+    <div className="modal" onClick={busy ? undefined : onClose}>
+      <div className="card" onClick={e => e.stopPropagation()}>
+        <h2>{tool.title}</h2>
+        <p className="muted">{tool.desc}</p>
         <label className="btn">{merge ? 'Add PDF files' : files.length ? 'Choose again' : 'Choose PDF'}
           <input type="file" hidden accept="application/pdf" multiple={merge}
                  onChange={e => { const n = [...e.target.files]; e.target.value = ''; setFiles(merge ? [...files, ...n] : n) }} />
@@ -52,9 +59,10 @@ export default function ToolDialog({ tool, busy, onRun, onClose, inline }) {
           </label>
         ))}
         <div className="row">
-          {!inline && <button className="btn" onClick={onClose} disabled={busy}>Close</button>}
+          <button className="btn" onClick={onClose} disabled={busy}>Close</button>
           <button className="btn primary" onClick={go} disabled={!ok || busy}>{busy ? 'Please wait...' : 'Start'}</button>
         </div>
-      </>
+      </div>
+    </div>
   )
 }

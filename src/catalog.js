@@ -27,7 +27,7 @@ export const TOOLS = [
   R('rotate', 'edit', '⟳', 'Rotate PDF', 'Rotate all or selected pages.', 'tool'),
   R('numbers', 'edit', '#', 'Page numbers', 'Add page numbers to a PDF.', 'tool'),
   R('watermark', 'edit', '◈', 'Watermark', 'Add a text watermark to every page.', 'tool'),
-  S('crop', 'edit', '⛶', 'Crop PDF', 'Trim the margins of pages.'),
+  R('crop', 'edit', '⛶', 'Crop PDF', 'Trim the margins of pages.', 'tool'),
   S('protect', 'security', '🔒︎', 'Protect PDF', 'Protect a PDF with a password.'),
   S('unlock', 'security', '🔓︎', 'Unlock PDF', 'Remove the password from a PDF.'),
   S('sign', 'security', '✍', 'Sign PDF', 'Sign a PDF.'),
