@@ -20,6 +20,7 @@ export const PAGES = [
   P('rotate', 'rotate-pdf', 'Rotate PDF', 'rotate all or selected pages of a PDF', 'Rotate by 90, 180 or 270 degrees. Leave the pages field empty to rotate every page.'),
   P('numbers', 'add-page-numbers-to-pdf', 'Add Page Numbers to PDF', 'add page numbers to every page of a PDF', 'Choose where the numbers appear and which number to start from.'),
   P('watermark', 'add-watermark-to-pdf', 'Add Watermark to PDF', 'stamp a text watermark on every page of a PDF', 'Type your watermark text, choose its size and opacity, and it is placed diagonally on every page.'),
+  P('crop', 'crop-pdf', 'Crop PDF', 'trim the margins of pages in a PDF', 'Enter the margins to trim in millimeters, centimeters, inches or points, and choose which pages to apply them to.'),
   P('edit', 'edit-pdf', 'Edit PDF', 'add text and images to a PDF, or change and delete existing text', 'Add text boxes and images, drag them into place, and use undo and redo. Turn on Edit existing text to change what is already on the page.',
     ['Open your PDF file.', 'Add or change text and images, with undo and redo.', 'Download the edited PDF.']),
   P('from-docx', 'pdf-to-word', 'PDF to Word', 'convert a PDF to an editable Word (.docx) document', 'Tables are detected and rebuilt as real Word tables. Scanned PDFs contain no text, and OCR is not supported yet.'),
