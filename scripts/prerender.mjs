@@ -49,7 +49,11 @@ for (const p of PAGES) {
   write(`${p.slug}/index.html`, render(m, url, body, jsonLd(p, url)))
 }
 
+const allUrls = [
+  `${SITE}/`,
+  ...PAGES.map(p => `${SITE}/${p.slug}`)
+]
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  ['']  .map(s => `  <url><loc>${SITE}/${s}</loc></url>`).join('\n') + '\n</urlset>\n')
+  allUrls.map(u => `  <url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n')
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
 console.log(`Prerendered ${PAGES.length + 1} pages for ${SITE}`)
