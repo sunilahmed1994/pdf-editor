@@ -8,6 +8,7 @@ const slugOf = id => PAGES.find(p => p.id === id)?.slug
 
 export default function Home({ busy, path, navigate, onEdit, onFrom, onTo, onTool }) {
   const [cat, setCat] = useState('all')
+  const [showModal, setShowModal] = useState(false)
   const input = useRef()
   const pending = useRef(null)
   const slug = path.replace(/^\/|\/$/g, '')
@@ -15,6 +16,10 @@ export default function Home({ busy, path, navigate, onEdit, onFrom, onTo, onToo
   const tool = page && TOOLS.find(t => t.id === page.id)
   const meta = page ? pageMeta(page) : HOME
   const shown = TOOLS.filter(t => cat === 'all' || t.cat === cat)
+
+  useEffect(() => {
+    setShowModal(false)
+  }, [path])
 
   useEffect(() => {
     document.title = meta.title
@@ -56,13 +61,25 @@ export default function Home({ busy, path, navigate, onEdit, onFrom, onTo, onToo
         <main className="page-wrap">
           <h1>{meta.h1}</h1>
           <p className="lead">{meta.intro}</p>
-          <div className="toolbox">
-            {tool.id === 'crop'
-              ? <CropDialog key={tool.id} tool={tool} busy={busy} onRun={onTool} onClose={() => navigate('/')} />
-              : tool.kind === 'tool'
-              ? <ToolDialog key={tool.id} inline tool={tool} busy={busy} onRun={onTool} onClose={() => navigate('/')} />
-              : <button className="btn primary big" onClick={() => pickFile(tool)} disabled={busy}>{tool.multi ? 'Choose images' : tool.kind === 'to' ? 'Choose file' : 'Choose PDF file'}</button>}
+          <div className="toolbox" style={{ margin: '25px 0' }}>
+            {tool.kind === 'tool' ? (
+              <button className="btn primary big" onClick={() => setShowModal(true)} disabled={busy}>
+                Start {page.name}
+              </button>
+            ) : (
+              <button className="btn primary big" onClick={() => pickFile(tool)} disabled={busy}>
+                {tool.multi ? 'Choose images' : tool.kind === 'to' ? 'Choose file' : 'Choose PDF file'}
+              </button>
+            )}
           </div>
+
+          {showModal && tool.id === 'crop' && (
+            <CropDialog key={tool.id} tool={tool} busy={busy} onRun={onTool} onClose={() => setShowModal(false)} />
+          )}
+          {showModal && tool.kind === 'tool' && tool.id !== 'crop' && (
+            <ToolDialog key={tool.id} inline tool={tool} busy={busy} onRun={onTool} onClose={() => setShowModal(false)} />
+          )}
+
           <h2>How to use {page.name}</h2>
           <ol>{meta.steps.map(s => <li key={s}>{s}</li>)}</ol>
           <h2>Frequently asked questions</h2>
