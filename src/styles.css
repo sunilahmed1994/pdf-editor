@@ -101,3 +101,11 @@ a.tool { text-decoration:none; }
 .card.inline { width:100%; box-shadow:0 8px 24px rgba(27,36,48,.1); }
 .flinks { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 16px; margin-bottom:12px; }
 .flinks a { color:#4a5563; font-size:.85rem; }
+
+/* ---- Info pages + home content ---- */
+.page-wrap ul { padding-left:22px; margin:8px 0; }
+.page-wrap li { margin:6px 0; }
+.page-wrap a { color:#3b5bdb; }
+.about-site { flex:none; padding-top:8px; border-top:1px solid #e3e8ef; }
+.flinks.info { margin-top:-4px; }
+.flinks.info a { font-weight:600; }
